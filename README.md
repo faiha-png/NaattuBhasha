@@ -13,3 +13,13 @@ Heard-words check: shows which words the app heard. No pronunciation score.
 Replay and Slow for every spoken line.
 Pocket: phrases you’ve learnt and ones you find hard.
 Ticket stub: a stamp for each situation you get through.
+
+How the AI fits in
+Moment	                        Sarvam product               	What it does
+Character speaks        - Sarvam 105B                - Plays the person, curveball included, and suggests a reply
+Text in English letters	- Sarvam Translate (transliterate) - Romanises the Malayalam
+Audio, Replay, Slow	    - Bulbul v3 - Voices each line
+“Say it my way”	        - Sarvam Translate	- Turns English into Malayalam
+You reply aloud         - Saaras v4 - Turns speech into text
+Scene ends              - Sarvam Prism - Checks whether the goal was met
+Make your own           - Sarvam 105B	- Writes a new scene
