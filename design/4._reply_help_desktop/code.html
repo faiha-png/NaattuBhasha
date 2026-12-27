@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NaattuBhasha: Reply help</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper': '#EBEAE6',
+        'ink': '#1A1918',
+        'muted-blue': '#5E74A8',
+        'forest-green': '#3D5A50',
+        'warm-yellow': '#E5CE7C',
+        'maroon': '#8F3341',
+        'light-primary': '#3D5A50',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E5CE7C',
+        'light-on-primary-container': '#1A1918',
+        'light-secondary': '#5E74A8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5CE7C',
+        'light-on-secondary-container': '#1A1918',
+        'light-tertiary': '#8F3341',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#8F3341',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#EBEAE6',
+        'light-on-background': '#1A1918',
+        'light-surface': '#EBEAE6',
+        'light-surface-container-lowest': '#F5F4F0',
+        'light-surface-container-low': '#EFECE6',
+        'light-surface-container': '#E5E3DD',
+        'light-on-surface': '#1A1918',
+        'light-on-surface-variant': '#4A4843',
+        'light-outline': '#1A1918',
+        'light-outline-variant': '#C7C4BC',
+        'soft-sand': '#EFECE4',
+        'perforated-line': '#D8D5CD',
+        'mic-bg': '#F2EFE8',
+        'dark-background': '#141312',
+        'dark-surface': '#141312',
+        'dark-surface-container-low': '#1C1B19',
+        'dark-surface-container': '#23221F',
+        'dark-surface-container-high': '#2C2A27',
+        'dark-on-surface': '#F3F1EC',
+        'dark-on-surface-variant': '#B6B2A8',
+        'dark-outline': '#F3F1EC',
+        'dark-outline-variant': '#33312D',
+        'dark-primary': '#88B8A6',
+        'dark-secondary': '#8EA6DC',
+        'dark-tertiary': '#E58D99',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Patrick Hand"', 'sans-serif'],
+        'headline': ['"Patrick Hand"', 'sans-serif'],
+        'title': ['"Patrick Hand"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"DM Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script>
+    tailwind.config.theme.extend.fontFamily = {
+      ...tailwind.config.theme.extend.fontFamily,
+      display: ['"Boogaloo"', 'sans-serif'],
+      headline: ['"Boogaloo"', 'sans-serif'],
+      title: ['"Capriola"', 'sans-serif'],
+      body: ['"Capriola"', 'sans-serif'],
+      mono: ['"Sometype Mono"', 'monospace'],
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Capriola&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sometype+Mono:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-paper text-ink font-body">
+  <div class="min-h-[1024px] max-w-5xl mx-auto px-section py-gutter-xl flex flex-col justify-between gap-section" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Nav -->
+    <header class="flex items-center justify-between">
+      <a href="../nb-question-desktop/QuestionDesktop.html" class="px-gutter-md py-gutter-xs rounded-full border border-ink bg-transparent font-body font-medium text-body-md text-ink hover:bg-warm-yellow transition-colors duration-state-change">
+        Back
+      </a>
+      <span class="font-body font-medium text-body-sm text-light-on-surface-variant">2 / 3 Plan reply</span>
+    </header>
+
+    <!-- Desktop Two-Column Reply Help -->
+    <main class="max-w-4xl w-full mx-auto grid grid-cols-12 items-start gap-section my-auto">
+      <!-- Left: Phrase Chunks -->
+      <div class="col-span-7 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-display text-display-lg text-ink" data-design-text-token="display-lg">
+            What you could say
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Tap the pieces you want to use, then hide them before speaking.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" class="chunk-btn text-left rounded-2xl border-2 border-ink bg-warm-yellow p-gutter-md flex flex-col cursor-pointer">
+            <span class="font-display text-title-lg text-ink" data-design-text-token="title-lg">Chetta, oru kuda venam</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Brother, I need an umbrella</span>
+          </button>
+
+          <button type="button" class="chunk-btn text-left rounded-2xl bg-white shadow-[0_2px_12px_rgba(26,25,24,0.06)] p-gutter-md flex flex-col hover:bg-warm-yellow transition-colors duration-state-change cursor-pointer">
+            <span class="font-display text-title-lg text-ink" data-design-text-token="title-lg">Kurachu vila kuraykkan pattumo?</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Can you lower the price a little?</span>
+          </button>
+
+          <button type="button" class="chunk-btn text-left rounded-2xl bg-white shadow-[0_2px_12px_rgba(26,25,24,0.06)] p-gutter-md flex flex-col hover:bg-warm-yellow transition-colors duration-state-change cursor-pointer">
+            <span class="font-display text-title-lg text-ink" data-design-text-token="title-lg">Ente kayyil nooru roopaye ullu</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">I only have a 100-rupee note</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Custom Input + Action -->
+      <div class="col-span-5 flex flex-col gap-gutter-lg pt-gutter-xl">
+        <div class="rounded-2xl bg-white shadow-[0_2px_12px_rgba(26,25,24,0.06)] p-gutter-lg flex flex-col gap-gutter-md">
+          <label for="my-way-input" class="font-body font-medium text-body-sm text-ink">Say it my way</label>
+          <input id="my-way-input" type="text" placeholder="Type your own reply in English" class="w-full rounded-full border-0 bg-soft-sand px-gutter-md py-gutter-sm font-body text-body-md text-ink placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-muted-blue">
+        </div>
+
+        <a href="../nb-recall-mic-desktop/RecallMicDesktop.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full border-2 border-ink bg-white text-ink font-body font-semibold text-body-lg hover:bg-warm-yellow transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility_off</span>
+          <span>OK, hide it</span>
+        </a>
+      </div>
+    </main>
+
+    <div class="h-gutter-md" aria-hidden="true"></div>
+
+  </div>
+
+</body></html>

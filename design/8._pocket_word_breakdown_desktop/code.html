@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NaattuBhasha: Pocket</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper': '#EBEAE6',
+        'ink': '#1A1918',
+        'muted-blue': '#5E74A8',
+        'forest-green': '#3D5A50',
+        'warm-yellow': '#E5CE7C',
+        'maroon': '#8F3341',
+        'light-primary': '#3D5A50',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E5CE7C',
+        'light-on-primary-container': '#1A1918',
+        'light-secondary': '#5E74A8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5CE7C',
+        'light-on-secondary-container': '#1A1918',
+        'light-tertiary': '#8F3341',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#8F3341',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#EBEAE6',
+        'light-on-background': '#1A1918',
+        'light-surface': '#EBEAE6',
+        'light-surface-container-lowest': '#F5F4F0',
+        'light-surface-container-low': '#EFECE6',
+        'light-surface-container': '#E5E3DD',
+        'light-on-surface': '#1A1918',
+        'light-on-surface-variant': '#4A4843',
+        'light-outline': '#1A1918',
+        'light-outline-variant': '#C7C4BC',
+        'soft-sand': '#EFECE4',
+        'perforated-line': '#D8D5CD',
+        'mic-bg': '#F2EFE8',
+        'dark-background': '#141312',
+        'dark-surface': '#141312',
+        'dark-surface-container-low': '#1C1B19',
+        'dark-surface-container': '#23221F',
+        'dark-surface-container-high': '#2C2A27',
+        'dark-on-surface': '#F3F1EC',
+        'dark-on-surface-variant': '#B6B2A8',
+        'dark-outline': '#F3F1EC',
+        'dark-outline-variant': '#33312D',
+        'dark-primary': '#88B8A6',
+        'dark-secondary': '#8EA6DC',
+        'dark-tertiary': '#E58D99',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Patrick Hand"', 'sans-serif'],
+        'headline': ['"Patrick Hand"', 'sans-serif'],
+        'title': ['"Patrick Hand"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"DM Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script>
+    tailwind.config.theme.extend.fontFamily = {
+      ...tailwind.config.theme.extend.fontFamily,
+      display: ['"Boogaloo"', 'sans-serif'],
+      headline: ['"Boogaloo"', 'sans-serif'],
+      title: ['"Capriola"', 'sans-serif'],
+      body: ['"Capriola"', 'sans-serif'],
+      mono: ['"Sometype Mono"', 'monospace'],
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Capriola&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sometype+Mono:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-paper text-ink font-body">
+  <div class="min-h-[1024px] max-w-5xl mx-auto px-section py-gutter-xl flex flex-col justify-between gap-section" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Nav -->
+    <header class="flex items-center justify-between">
+      <a href="../nb-landing-desktop/LandingDesktop.html" class="px-gutter-md py-gutter-xs rounded-full border border-ink bg-transparent font-body font-medium text-body-md text-ink hover:bg-warm-yellow transition-colors duration-state-change">
+        Back
+      </a>
+      
+    </header>
+
+    <!-- Tabs + Expandable Phrase Grid -->
+    <main class="max-w-4xl w-full mx-auto flex flex-col gap-gutter-lg mb-auto">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div role="tablist" aria-label="Pocket phrase lists" class="grid grid-cols-2 gap-gutter-sm w-full max-w-md">
+          <button id="tab-learnt" role="tab" aria-selected="true" type="button" class="py-gutter-sm px-gutter-md rounded-full border-2 border-ink bg-warm-yellow font-body font-semibold text-body-md text-ink cursor-pointer">
+            Learnt (4)
+          </button>
+          <button id="tab-tricky" role="tab" aria-selected="false" type="button" class="py-gutter-sm px-gutter-md rounded-full bg-white shadow-[0_2px_10px_rgba(26,25,24,0.06)] font-body font-medium text-body-md text-ink hover:bg-warm-yellow cursor-pointer">
+            Tricky (2)
+          </button>
+        </div>
+        <span class="font-body text-body-sm text-light-on-surface-variant">Click a phrase for word-by-word meaning</span>
+      </div>
+
+      <!-- Learnt Panel -->
+      <div id="panel-learnt" role="tabpanel" class="grid grid-cols-2 gap-gutter-md items-start">
+        <!-- Expanded by default -->
+        <button type="button" aria-expanded="true" class="phrase-card text-left rounded-2xl border-2 border-ink bg-warm-yellow p-gutter-lg flex flex-col transition-colors duration-state-change cursor-pointer">
+          <div class="w-full flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-display text-title-lg text-ink" data-design-text-token="title-lg">Chetta, oru kuda venam</span>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Brother, I need an umbrella</span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-forest-green" aria-hidden="true">volume_up</span>
+          </div>
+          <div class="phrase-breakdown w-full border-t border-ink/15 pt-gutter-md mt-gutter-md flex flex-col gap-gutter-sm">
+            <span class="font-body font-medium text-body-sm text-ink">Word-by-word</span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <div class="rounded-xl bg-white/75 px-gutter-md py-gutter-xs flex flex-col">
+                <span class="font-display text-title-md text-ink">Chetta</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Brother</span>
+              </div>
+              <div class="rounded-xl bg-white/75 px-gutter-md py-gutter-xs flex flex-col">
+                <span class="font-display text-title-md text-ink">oru</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">an / one</span>
+              </div>
+              <div class="rounded-xl bg-white/75 px-gutter-md py-gutter-xs flex flex-col">
+                <span class="font-display text-title-md text-ink">kuda</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">umbrella</span>
+              </div>
+              <div class="rounded-xl bg-white/75 px-gutter-md py-gutter-xs flex flex-col">
+                <span class="font-display text-title-md text-ink">venam</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">need</span>
+              </div>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" aria-expanded="false" class="phrase-card text-left rounded-2xl bg-white shadow-[0_2px_12px_rgba(26,25,24,0.06)] p-gutter-lg flex flex-col hover:bg-warm-yellow transition-colors duration-state-change cursor-pointer">
+          <div class="w-full flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-display text-title-lg text-ink" data-design-text-token="title-lg">Ethra roopa aakum?</span>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">How many rupees will it be?</span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-forest-green" aria-hidden="true">volume_up</span>
+          </div>
+          <div class="phrase-breakdown w-full border-t border-ink/15 pt-gutter-md mt-gutter-md flex flex-col gap-gutter-sm" hidden>
+            <span class="font-body font-medium text-body-sm text-ink">Word-by-word</span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <div class="rounded-xl bg-white/75 px-gutter-md py-gutter-xs flex flex-col">
+                <span class="font-display text-title-md text-ink">Ethra</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">How much</span>
+              </div>
+              <div class="rounded-xl bg-white/75 px-gutter-md py-gutter-xs flex flex-col">
+                <span class="font-display text-title-md text-ink">roopa</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">rupees</span>
+              </div>
+              <div class="rounded-xl bg-white/75 px-gutter-md py-gutter-xs flex flex-col">
+                <span class="font-display text-title-md text-ink">aakum?</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">will it be?</span>
+              </div>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" aria-expanded="false" class="phrase-card text-left rounded-2xl bg-white shadow-[0_2px_12px_rgba(26,25,24,0.06)] p-gutter-lg flex flex-col hover:bg-warm-yellow transition-colors duration-state-change cursor-pointer">
+          <div class="w-full flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-display text-title-lg text-ink" data-design-text-token="title-lg">Nooru roopa</span>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">One hundred rupees</span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-forest-green" aria-hidden="true">volume_up</span>
+          </div>
+          <div class="phrase-breakdown w-full border-t border-ink/15 pt-gutter-md mt-gutter-md flex flex-col gap-gutter-sm" hidden>
+            <span class="font-body font-medium text-body-sm text-ink">Word-by-word</span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <div class="rounded-xl bg-white/75 px-gutter-md py-gutter-xs flex flex-col">
+                <span class="font-display text-title-md text-ink">Nooru</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Hundred</span>
+              </div>
+              <div class="rounded-xl bg-white/75 px-gutter-md py-gutter-xs flex flex-col">
+                <span class="font-display text-title-md text-ink">roopa</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">rupees</span>
+              </div>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Tricky Panel -->
+      <div id="panel-tricky" role="tabpanel" class="grid grid-cols-2 gap-gutter-md items-start" hidden>
+        <button type="button" aria-expanded="false" class="phrase-card text-left rounded-2xl bg-white shadow-[0_2px_12px_rgba(26,25,24,0.06)] p-gutter-lg flex flex-col hover:bg-warm-yellow transition-colors duration-state-change cursor-pointer">
+          <div class="w-full flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-display text-title-lg text-ink" data-design-text-token="title-lg">Vila kuraykkan pattumo?</span>
+              <span class="font-body text-body-md text-maroon" data-design-text-token="body-md">Can you lower the price?</span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-maroon" aria-hidden="true">volume_up</span>
+          </div>
+          <div class="phrase-breakdown w-full border-t border-ink/15 pt-gutter-md mt-gutter-md flex flex-col gap-gutter-sm" hidden>
+            <span class="font-body font-medium text-body-sm text-ink">Word-by-word</span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <div class="rounded-xl bg-white/75 px-gutter-md py-gutter-xs flex flex-col">
+                <span class="font-display text-title-md text-ink">Vila</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Price</span>
+              </div>
+              <div class="rounded-xl bg-white/75 px-gutter-md py-gutter-xs flex flex-col">
+                <span class="font-display text-title-md text-ink">kuraykkan</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">to lower</span>
+              </div>
+              <div class="rounded-xl bg-white/75 px-gutter-md py-gutter-xs flex flex-col">
+                <span class="font-display text-title-md text-ink">pattumo?</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">can you?</span>
+              </div>
+            </div>
+          </div>
+        </button>
+
+        <button type="button" aria-expanded="false" class="phrase-card text-left rounded-2xl bg-white shadow-[0_2px_12px_rgba(26,25,24,0.06)] p-gutter-lg flex flex-col hover:bg-warm-yellow transition-colors duration-state-change cursor-pointer">
+          <div class="w-full flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-display text-title-lg text-ink" data-design-text-token="title-lg">Chillara illa</span>
+              <span class="font-body text-body-md text-maroon" data-design-text-token="body-md">There is no change</span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-maroon" aria-hidden="true">volume_up</span>
+          </div>
+          <div class="phrase-breakdown w-full border-t border-ink/15 pt-gutter-md mt-gutter-md flex flex-col gap-gutter-sm" hidden>
+            <span class="font-body font-medium text-body-sm text-ink">Word-by-word</span>
+            <div class="flex flex-wrap gap-gutter-sm">
+              <div class="rounded-xl bg-white/75 px-gutter-md py-gutter-xs flex flex-col">
+                <span class="font-display text-title-md text-ink">Chillara</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Change</span>
+              </div>
+              <div class="rounded-xl bg-white/75 px-gutter-md py-gutter-xs flex flex-col">
+                <span class="font-display text-title-md text-ink">illa</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">no / none</span>
+              </div>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <div class="pt-gutter-md flex justify-end">
+        <a href="../nb-briefing-desktop/BriefingDesktop.html" class="inline-flex items-center justify-center min-w-[260px] px-gutter-xl py-gutter-md rounded-full border-2 border-ink bg-white text-ink font-body font-semibold text-body-lg hover:bg-warm-yellow transition-colors duration-state-change">
+          Step outside to converse
+        </a>
+      </div>
+    </main>
+
+    <div class="h-gutter-md" aria-hidden="true"></div>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabLearnt = document.getElementById("tab-learnt");
+      const tabTricky = document.getElementById("tab-tricky");
+      const panelLearnt = document.getElementById("panel-learnt");
+      const panelTricky = document.getElementById("panel-tricky");
+
+      function selectTab(which) {
+        const isLearnt = which === "learnt";
+        tabLearnt.setAttribute("aria-selected", isLearnt ? "true" : "false");
+        tabTricky.setAttribute("aria-selected", isLearnt ? "false" : "true");
+        tabLearnt.classList.toggle("border-2", isLearnt);
+        tabLearnt.classList.toggle("border-ink", isLearnt);
+        tabLearnt.classList.toggle("bg-warm-yellow", isLearnt);
+        tabLearnt.classList.toggle("font-semibold", isLearnt);
+        tabLearnt.classList.toggle("bg-white", !isLearnt);
+        tabLearnt.classList.toggle("shadow-[0_2px_10px_rgba(26,25,24,0.06)]", !isLearnt);
+        tabLearnt.classList.toggle("font-medium", !isLearnt);
+
+        tabTricky.classList.toggle("border-2", !isLearnt);
+        tabTricky.classList.toggle("border-ink", !isLearnt);
+        tabTricky.classList.toggle("bg-warm-yellow", !isLearnt);
+        tabTricky.classList.toggle("font-semibold", !isLearnt);
+        tabTricky.classList.toggle("bg-white", isLearnt);
+        tabTricky.classList.toggle("shadow-[0_2px_10px_rgba(26,25,24,0.06)]", isLearnt);
+        tabTricky.classList.toggle("font-medium", isLearnt);
+
+        panelLearnt.hidden = !isLearnt;
+        panelTricky.hidden = isLearnt;
+      }
+
+      tabLearnt.addEventListener("click", function () { selectTab("learnt"); });
+      tabTricky.addEventListener("click", function () { selectTab("tricky"); });
+
+      document.querySelectorAll(".phrase-card").forEach(function (card) {
+        card.addEventListener("click", function () {
+          const isExpanded = card.getAttribute("aria-expanded") === "true";
+          const nextState = !isExpanded;
+          card.setAttribute("aria-expanded", nextState ? "true" : "false");
+          card.classList.toggle("border-2", nextState);
+          card.classList.toggle("border-ink", nextState);
+          card.classList.toggle("bg-warm-yellow", nextState);
+          card.classList.toggle("bg-white", !nextState);
+          card.classList.toggle("shadow-[0_2px_12px_rgba(26,25,24,0.06)]", !nextState);
+          const breakdown = card.querySelector(".phrase-breakdown");
+          if (breakdown) breakdown.hidden = !nextState;
+        });
+      });
+    })();
+  </script>
+
+</body></html>
