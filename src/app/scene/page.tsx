@@ -13,7 +13,6 @@ import { useApp } from "@/context/AppContext";
 import { getCharacterDoodle, STATIC_DOODLES } from "@/lib/doodles";
 import {
   getMissedWordsAsPhrases,
-  MOCK_TRANSLATION_SAMPLE,
   SAMPLE_CONVERSATION,
 } from "@/lib/mock-data";
 import type { Phrase } from "@/lib/types";
@@ -98,24 +97,34 @@ export default function ScenePage() {
     setStep("recall");
   };
 
-  const handleTranslate = (e: React.FormEvent) => {
+  const handleTranslate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!englishInput.trim()) return;
+    const english = englishInput.trim();
+    if (!english) return;
     setTranslateError(false);
-
-    if (mockFlags.errorState === "translation-failed") {
-      setTranslateError(true);
-      setTranslatedPhrase(null);
-      return;
-    }
-
     setTranslating(true);
-    window.setTimeout(() => {
-      const built = MOCK_TRANSLATION_SAMPLE(englishInput);
+    try {
+      const res = await fetch("/api/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: english }),
+      });
+      if (!res.ok) throw new Error("Translate request failed");
+      const { malayalam } = await res.json();
+      const built: Phrase = {
+        id: `translated-${Date.now()}`,
+        malayalam,
+        meaning: english,
+        chunks: [],
+      };
       setTranslatedPhrase(built);
       setSelectedPhrase(built);
+    } catch {
+      setTranslatedPhrase(null);
+      setTranslateError(true);
+    } finally {
       setTranslating(false);
-    }, 450);
+    }
   };
 
   const handleTapMic = () => {
@@ -217,11 +226,13 @@ export default function ScenePage() {
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <AudioButton
                     variant="replay"
+                    text={turn.prompt.malayalam}
                     loading={mockFlags.audioLoading}
                     failed={mockFlags.errorState === "audio-failed"}
                   />
                   <AudioButton
                     variant="slow"
+                    text={turn.prompt.malayalam}
                     loading={mockFlags.audioLoading}
                     failed={mockFlags.errorState === "audio-failed"}
                   />
@@ -286,6 +297,7 @@ export default function ScenePage() {
                 </label>
                 <input
                   id="my-way-input"
+                  maxLength={200}
                   type="text"
                   value={englishInput}
                   onChange={(e) => setEnglishInput(e.target.value)}
@@ -318,6 +330,7 @@ export default function ScenePage() {
                     </div>
                     <AudioButton
                       variant="icon"
+                      text={translatedPhrase.malayalam}
                       loading={mockFlags.audioLoading}
                       failed={mockFlags.errorState === "audio-failed"}
                     />

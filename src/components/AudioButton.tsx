@@ -6,6 +6,7 @@ import { RotateCcw, Gauge, Volume2 } from "lucide-react";
 interface AudioButtonProps {
   variant?: "replay" | "slow" | "icon";
   label?: string;
+  text?: string;
   loading?: boolean;
   failed?: boolean;
   onPlay?: () => void;
@@ -16,6 +17,7 @@ interface AudioButtonProps {
 export function AudioButton({
   variant = "replay",
   label,
+  text: speakText,
   loading = false,
   failed = false,
   onPlay,
@@ -23,13 +25,29 @@ export function AudioButton({
   iconColorClass = "text-forest-green",
 }: AudioButtonProps) {
   const [playing, setPlaying] = useState(false);
+  const [error, setError] = useState(false);
 
-  const handleClick = (e: React.MouseEvent) => {
+  const handleClick = async (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (loading) return;
+    if (loading || playing || !speakText) return;
     setPlaying(true);
+    setError(false);
     onPlay?.();
-    window.setTimeout(() => setPlaying(false), variant === "slow" ? 1100 : 750);
+    try {
+      const res = await fetch("/api/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: speakText, slow: variant === "slow" }),
+      });
+      if (!res.ok) throw new Error("TTS request failed");
+      const { audio } = await res.json();
+      const player = new Audio(`data:audio/wav;base64,${audio}`);
+      player.onended = () => setPlaying(false);
+      await player.play();
+    } catch {
+      setError(true);
+      setPlaying(false);
+    }
   };
 
   if (variant === "icon") {
@@ -37,7 +55,7 @@ export function AudioButton({
       <button
         type="button"
         onClick={handleClick}
-        disabled={loading}
+        disabled={loading || playing}
         aria-label={label ?? (failed ? "Play again" : "Play phrase")}
         className={`shrink-0 p-2 rounded-full transition-colors duration-120 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 hover:bg-black/5 ${
           loading || playing ? "animate-pulse" : ""
@@ -48,7 +66,7 @@ export function AudioButton({
     );
   }
 
-  const text = failed
+  const text = failed || error
     ? "Play again"
     : label ?? (variant === "slow" ? "Slow" : "Replay");
 
@@ -56,7 +74,7 @@ export function AudioButton({
     <button
       type="button"
       onClick={handleClick}
-      disabled={loading}
+      disabled={loading || playing}
       className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-soft-sand font-body text-body-md text-ink hover:bg-warm-yellow transition-colors duration-120 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 ${
         loading || playing ? "animate-pulse" : ""
       } ${className}`}

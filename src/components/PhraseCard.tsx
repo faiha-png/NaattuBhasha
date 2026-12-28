@@ -60,6 +60,7 @@ export function PhraseCard({
         {showAudio && (
           <AudioButton
             variant="icon"
+            text={phrase.malayalam}
             loading={audioLoading}
             failed={audioFailed}
             iconColorClass={isTricky ? "text-maroon" : "text-forest-green"}
