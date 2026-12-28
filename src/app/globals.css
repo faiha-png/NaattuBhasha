@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Colors from design/ */
+  --color-paper: #EBEAE6;
+  --color-ink: #1A1918;
+  --color-muted-blue: #5E74A8;
+  --color-role-blue: #3D5280;
+  --color-forest-green: #3D5A50;
+  --color-warm-yellow: #E5CE7C;
+  --color-maroon: #8F3341;
+  --color-soft-sand: #EFECE4;
+  --color-muted-ink: #4A4843;
+  --color-perforated-line: #D8D5CD;
+  --color-mic-bg: #F7F1E8;
+  --color-ticket-cream: #FAF4E6;
+  --color-ticket-red: #B94033;
+  --color-ticket-border: #C9BFA9;
+  --color-ticket-bottom: #F2E8D0;
+
+  /* Fonts */
+  --font-display: var(--font-boogaloo), "Boogaloo", sans-serif;
+  --font-body: var(--font-capriola), "Capriola", sans-serif;
+  --font-mono: var(--font-sometype-mono), "Sometype Mono", monospace;
+
+  /* Type scale from design/ */
+  --text-display-lg: 2.5rem;
+  --text-display-lg--line-height: 2.875rem;
+  --text-display-lg-mobile: 2rem;
+  --text-display-lg-mobile--line-height: 2.375rem;
+  --text-headline-lg: 1.75rem;
+  --text-headline-lg--line-height: 2.125rem;
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 1.875rem;
+  --text-title-lg: 1.25rem;
+  --text-title-lg--line-height: 1.625rem;
+  --text-title-md: 1.125rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.3125rem;
+  --text-body-sm: 0.75rem;
+  --text-body-sm--line-height: 1.125rem;
+
+  /* Shadows matching design/ */
+  --shadow-card: 0 2px 12px rgba(26, 25, 24, 0.06);
+  --shadow-pill: 0 2px 10px rgba(26, 25, 24, 0.06);
+  --shadow-mic: 0 6px 24px rgba(26, 25, 24, 0.08);
+  --shadow-ticket: 0 6px 24px rgba(26, 25, 24, 0.17);
+}
+
+html,
+body {
+  background-color: #EBEAE6;
+  color: #1A1918;
+  font-family: var(--font-capriola), "Capriola", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Doodle helper: blends light paper/white doodle backgrounds seamlessly */
+.doodle-img {
+  mix-blend-mode: multiply;
+}
+
+/* Sound wave animation for Recall recording state */
+@keyframes wave-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-wave-1 {
+  animation: wave-bar 0.9s ease-in-out infinite;
+}
+.animate-wave-2 {
+  animation: wave-bar 0.9s ease-in-out 0.15s infinite;
+}
+.animate-wave-3 {
+  animation: wave-bar 0.9s ease-in-out 0.3s infinite;
+}
+.animate-wave-4 {
+  animation: wave-bar 0.9s ease-in-out 0.45s infinite;
+}
+.animate-wave-5 {
+  animation: wave-bar 0.9s ease-in-out 0.6s infinite;
+}
+
+/* Subtle stamp pop for Ticket stub */
+@keyframes stamp-settle {
+  0% {
+    transform: scale(1.18) rotate(-8deg);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1) rotate(-4deg);
+    opacity: 1;
+  }
+}
+
+.animate-stamp {
+  animation: stamp-settle 240ms ease-out both;
+}

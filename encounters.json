@@ -1,0 +1,313 @@
+[
+  {
+    "person": "auto driver",
+    "temperament": "grumpy",
+    "place": "auto stand",
+    "goals": [
+      "agree on a fare",
+      "get to the bus stand",
+      "ask to use the meter",
+      "ask to make one short stop on the way"
+    ],
+    "roles": [
+      "student on a budget",
+      "tourist in a rush",
+      "newcomer who just moved"
+    ],
+    "curveballs": [
+      "says the meter is not working",
+      "asks for extra because of rain",
+      "mentions a blocked road",
+      "has no change",
+      "says UPI is not working",
+      "asks which route you prefer",
+      "is about to take a tea break",
+      "mishears the place name"
+    ]
+  },
+  {
+    "person": "shopkeeper",
+    "temperament": "fast-talking",
+    "place": "small general store",
+    "goals": [
+      "buy an umbrella",
+      "buy a water bottle",
+      "buy a bucket",
+      "buy a torch"
+    ],
+    "roles": [
+      "student on a budget",
+      "tourist in a rush",
+      "newcomer who just moved"
+    ],
+    "curveballs": [
+      "only an odd colour is left",
+      "the price has just gone up",
+      "has no change",
+      "says UPI is not working",
+      "offers a bigger, costlier one",
+      "the cheaper one is sold out",
+      "is about to close",
+      "is busy and asks you to repeat"
+    ]
+  },
+  {
+    "person": "passer-by",
+    "temperament": "in a hurry",
+    "place": "busy junction",
+    "goals": [
+      "ask the way to the bus stop",
+      "ask where the nearest ATM is",
+      "ask where to get lunch",
+      "ask the way to the library"
+    ],
+    "roles": [
+      "student on a budget",
+      "tourist in a rush",
+      "newcomer who just moved"
+    ],
+    "curveballs": [
+      "only gives directions by landmarks",
+      "is not sure and guesses",
+      "asks where you are from",
+      "talks very fast",
+      "cannot hear you over traffic",
+      "suggests a different place",
+      "has only a moment to spare",
+      "mishears what you want"
+    ]
+  },
+  {
+    "person": "chaya kada owner",
+    "temperament": "chatty",
+    "place": "tea shop",
+    "goals": [
+      "order tea and a snack",
+      "ask the price of your order",
+      "order two teas to take away",
+      "order tea with less sugar"
+    ],
+    "roles": [
+      "student on a budget",
+      "tourist in a rush",
+      "newcomer who just moved"
+    ],
+    "curveballs": [
+      "the snack you want is sold out",
+      "brings the wrong order",
+      "has no change",
+      "says UPI is not working",
+      "asks you to wait for a fresh batch",
+      "asks where you are from",
+      "suggests the day’s special",
+      "forgets how many you asked for"
+    ]
+  },
+  {
+    "person": "hostel neighbour",
+    "temperament": "sleepy",
+    "place": "hostel corridor",
+    "goals": [
+      "borrow a charger",
+      "borrow an iron",
+      "borrow a bucket",
+      "borrow an extension board"
+    ],
+    "roles": [
+      "student on a budget",
+      "newcomer who just moved"
+    ],
+    "curveballs": [
+      "theirs is damaged",
+      "wants it back within an hour",
+      "asks a small favour first",
+      "has already lent it to someone",
+      "is not sure where they kept it",
+      "asks why you need it",
+      "suggests asking another room",
+      "asks your room number twice"
+    ]
+  },
+  {
+    "person": "bus conductor",
+    "temperament": "brisk",
+    "place": "crowded bus",
+    "goals": [
+      "buy a ticket",
+      "confirm the bus goes to the town centre",
+      "ask to be told your stop",
+      "ask how long the ride will take"
+    ],
+    "roles": [
+      "student on a budget",
+      "tourist in a rush",
+      "newcomer who just moved"
+    ],
+    "curveballs": [
+      "has no change",
+      "cannot hear you over the noise",
+      "asks you to move further in",
+      "names a stop you do not know",
+      "says to take another bus for the last part",
+      "warns of slow traffic",
+      "asks you to repeat your stop",
+      "is busy and says to ask again later"
+    ]
+  },
+  {
+    "person": "vegetable seller",
+    "temperament": "cheerful",
+    "place": "street market",
+    "goals": [
+      "buy half a kilo of tomatoes",
+      "ask the price of onions",
+      "buy vegetables within a set budget",
+      "ask for a fair price"
+    ],
+    "roles": [
+      "student on a budget",
+      "tourist in a rush",
+      "newcomer who just moved"
+    ],
+    "curveballs": [
+      "the price is higher today",
+      "has only a few pieces left",
+      "has no change",
+      "pushes you to buy more",
+      "has no carry bag",
+      "offers a different vegetable",
+      "serves another customer midway",
+      "mishears the quantity"
+    ]
+  },
+  {
+    "person": "photocopy shop operator",
+    "temperament": "distracted",
+    "place": "print shop",
+    "goals": [
+      "get two copies of a page",
+      "print a file from your phone",
+      "get pages bound",
+      "ask the price of colour printing"
+    ],
+    "roles": [
+      "student on a budget",
+      "tourist in a rush",
+      "newcomer who just moved"
+    ],
+    "curveballs": [
+      "the machine is jammed",
+      "there is a queue",
+      "the power has just gone",
+      "has no change",
+      "says UPI is not working",
+      "asks you to send the file again",
+      "gets the number of copies wrong",
+      "asks you to come back in ten minutes"
+    ]
+  },
+  {
+    "person": "tailor",
+    "temperament": "careful",
+    "place": "tailoring shop",
+    "goals": [
+      "get trousers shortened",
+      "get a torn bag stitched",
+      "get a button replaced",
+      "get a shirt made tighter"
+    ],
+    "roles": [
+      "student on a budget",
+      "tourist in a rush",
+      "newcomer who just moved"
+    ],
+    "curveballs": [
+      "cannot finish it today",
+      "quotes more than you expected",
+      "asks exactly how you want it",
+      "has no matching thread",
+      "asks for part payment first",
+      "is about to go for lunch",
+      "suggests a different fix",
+      "has no change"
+    ]
+  },
+  {
+    "person": "phone repair person",
+    "temperament": "matter-of-fact",
+    "place": "mobile shop",
+    "goals": [
+      "fix a loose charging port",
+      "replace a cracked screen guard",
+      "buy a charging cable",
+      "fix a phone speaker"
+    ],
+    "roles": [
+      "student on a budget",
+      "tourist in a rush",
+      "newcomer who just moved"
+    ],
+    "curveballs": [
+      "needs more time than you have",
+      "the part is out of stock",
+      "quotes a higher price",
+      "suggests a costlier option",
+      "asks what happened to the phone",
+      "says UPI is not working",
+      "is helping someone else first",
+      "asks you to come back later"
+    ]
+  },
+  {
+    "person": "bakery worker",
+    "temperament": "friendly",
+    "place": "bakery",
+    "goals": [
+      "buy a loaf of bread",
+      "order a small cake",
+      "buy snacks for three friends",
+      "ask what is fresh today"
+    ],
+    "roles": [
+      "student on a budget",
+      "tourist in a rush",
+      "newcomer who just moved"
+    ],
+    "curveballs": [
+      "your first choice is sold out",
+      "only a bigger size is left",
+      "has no change",
+      "suggests a different item",
+      "asks you to wait for the next batch",
+      "mixes up the quantity",
+      "says UPI is not working",
+      "asks who it is for"
+    ]
+  },
+  {
+    "person": "station enquiry clerk",
+    "temperament": "formal",
+    "place": "railway station",
+    "goals": [
+      "ask which platform your train uses",
+      "ask when the next train to Kochi leaves",
+      "ask where to buy a ticket",
+      "ask where the waiting room is"
+    ],
+    "roles": [
+      "student on a budget",
+      "tourist in a rush",
+      "newcomer who just moved"
+    ],
+    "curveballs": [
+      "the platform has changed",
+      "the train is running late",
+      "sends you to another counter",
+      "cannot hear through the glass",
+      "asks for the train name",
+      "answers very quickly",
+      "is about to change shifts",
+      "mishears the destination"
+    ]
+  }
+]
