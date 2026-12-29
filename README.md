@@ -45,4 +45,23 @@ S = student on a budget, T = tourist in a rush, N = newcomer.
 Next.js on Vercel. The API key stays on the server. Pocket is stored in the browser.
 
 ## Setup
-To be added with the first working build.
+You need Node.js 20 or later and a [Sarvam API key](https://dashboard.sarvam.ai).
+
+1. Clone the repo and install:
+   ```
+   git clone https://github.com/faiha-png/NaattuBhasha.git
+   cd NaattuBhasha
+   npm install
+   ```
+2. Create a file named `.env.local` in the project folder:
+   ```
+   SARVAM_API_KEY=your_key_here
+   ```
+3. Start the app with `npm run dev` and open http://localhost:3000.
+4. Allow microphone access when asked.
+
+To deploy, import the repo in Vercel and add `SARVAM_API_KEY` under Environment Variables.
+
+## Not built yet
+- Sarvam Prism goal check (the ticket result is sample data)
+- "Make your own" scenes (sample data)
