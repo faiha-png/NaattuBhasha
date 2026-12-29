@@ -9,15 +9,19 @@ export async function POST(req: Request) {
     }
     const client = getSarvam();
 
-    // Screen text is romanised: convert to Malayalam script so it is pronounced properly.
-    const script = await client.text.transliterate({
-      input: text,
-      source_language_code: "en-IN",
-      target_language_code: "ml-IN",
-    });
+    // Romanised text is converted to Malayalam script so it is pronounced properly.
+    let spoken = text;
+    if (!/[\u0D00-\u0D7F]/.test(text)) {
+      const script = await client.text.transliterate({
+        input: text,
+        source_language_code: "en-IN",
+        target_language_code: "ml-IN",
+      });
+      spoken = script.transliterated_text;
+    }
 
     const speech = await client.textToSpeech.convert({
-      text: script.transliterated_text,
+      text: spoken,
       language_code: "ml-IN",
       model: "bulbul:v3",
       pace: slow ? 0.7 : 1,

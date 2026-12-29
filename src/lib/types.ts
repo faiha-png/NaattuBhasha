@@ -28,6 +28,7 @@ export interface WordChunk {
 export interface Phrase {
   id: string;
   malayalam: string; // transliterated in English letters
+  script?: string; // Malayalam script, used for speech
   meaning: string;
   chunks: WordChunk[];
 }
@@ -35,8 +36,10 @@ export interface Phrase {
 export interface ConversationTurn {
   prompt: {
     malayalam: string;
+    script?: string;
     meaning: string;
   };
+  done?: boolean;
   suggestions: Phrase[];
   heardSample: {
     word: string;

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { EyeOff } from "lucide-react";
@@ -13,9 +13,8 @@ import { useApp } from "@/context/AppContext";
 import { getCharacterDoodle, STATIC_DOODLES } from "@/lib/doodles";
 import {
   getMissedWordsAsPhrases,
-  SAMPLE_CONVERSATION,
 } from "@/lib/mock-data";
-import type { Phrase } from "@/lib/types";
+import type { ConversationTurn, Phrase } from "@/lib/types";
 
 type SceneStep = "question" | "reply-help" | "recall" | "check";
 type CheckResult = "all-heard" | "missed" | "fourth-fail";
@@ -34,7 +33,11 @@ export default function ScenePage() {
     setMockFlags,
   } = useApp();
 
-  const [turnIndex, setTurnIndex] = useState(0);
+  const [turns, setTurns] = useState<ConversationTurn[]>([]);
+  const [history, setHistory] = useState<{ character: string; learner: string }[]>([]);
+  const [turnError, setTurnError] = useState(false);
+  const [errorReason, setErrorReason] = useState("");
+  const requested = useRef(false);
   const [step, setStep] = useState<SceneStep>("question");
   const [expandedPhraseId, setExpandedPhraseId] = useState<string | null>(null);
   const [selectedPhrase, setSelectedPhrase] = useState<Phrase | null>(null);
@@ -58,7 +61,56 @@ export default function ScenePage() {
     }
   }, [hydrated, scene, shuffleScene]);
 
-  if (!scene) {
+  const loadTurn = useCallback(
+    async (past: { character: string; learner: string }[]) => {
+      if (!scene) return;
+      setTurnError(false);
+      try {
+        const res = await fetch("/api/turn", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ scene, history: past }),
+          signal: AbortSignal.timeout(60000),
+        });
+        if (!res.ok) {
+          const body = await res.json().catch(() => null);
+          throw new Error(`${res.status}: ${body?.reason ?? "request failed"}`);
+        }
+        const next: ConversationTurn = { ...(await res.json()), heardSample: [] };
+        setTurns((t) => [...t, next]);
+      } catch (err) {
+        setErrorReason(err instanceof Error ? err.message : "");
+        setTurnError(true);
+      }
+    },
+    [scene]
+  );
+
+  useEffect(() => {
+    if (!hydrated || !scene || requested.current) return;
+    requested.current = true;
+    loadTurn([]);
+  }, [hydrated, scene, loadTurn]);
+
+  const turn = turns[history.length];
+
+  if (!scene || !turn) {
+    if (scene && turnError) {
+      return (
+        <div className="min-h-dvh flex flex-col items-center justify-center gap-4 bg-paper">
+          <p className="font-body text-body-lg text-ink">Chettan got distracted.</p>
+          <p className="px-6 text-center text-body-sm text-muted-ink">{errorReason}</p>
+          <button
+            type="button"
+            onClick={() => loadTurn(history)}
+            className="px-8 py-3 rounded-full border-2 border-ink bg-white text-ink cursor-pointer"
+          >
+            Retry
+          </button>
+          <Link href="/" className="underline text-ink">Back home</Link>
+        </div>
+      );
+    }
     return (
       <div className="min-h-dvh flex items-center justify-center bg-paper">
         <p className="font-body text-body-lg text-muted-ink">Starting up…</p>
@@ -66,9 +118,19 @@ export default function ScenePage() {
     );
   }
 
-  const turn =
-    SAMPLE_CONVERSATION[turnIndex] ?? SAMPLE_CONVERSATION[0];
-  const isLastTurn = turnIndex >= SAMPLE_CONVERSATION.length - 1;
+  const isLastTurn = !!turn.done;
+  const reply = selectedPhrase ?? turn.suggestions[0];
+  // Speech check is still a mock until Saaras is added.
+  const replyWords = reply.malayalam.split(/\s+/).map((word) => ({
+    word,
+    meaning:
+      reply.chunks.find((c) => c.word.toLowerCase() === word.toLowerCase())?.meaning ?? reply.meaning,
+    heard: true,
+  }));
+  const heardWords =
+    checkResult === "all-heard"
+      ? replyWords
+      : replyWords.map((w, i) => ({ ...w, heard: i < replyWords.length - 1 }));
   const doodle = getCharacterDoodle(scene.person);
 
   const progressDash: 1 | 2 | 3 | 4 =
@@ -110,12 +172,13 @@ export default function ScenePage() {
         body: JSON.stringify({ text: english }),
       });
       if (!res.ok) throw new Error("Translate request failed");
-      const { malayalam } = await res.json();
+      const { malayalam, script, chunks } = await res.json();
       const built: Phrase = {
         id: `translated-${Date.now()}`,
         malayalam,
+        script,
         meaning: english,
-        chunks: [],
+        chunks,
       };
       setTranslatedPhrase(built);
       setSelectedPhrase(built);
@@ -149,7 +212,9 @@ export default function ScenePage() {
     }
 
     if (outcome === "fourth-fail") {
-      const missed = getMissedWordsAsPhrases(turn.heardSample);
+      const missed = getMissedWordsAsPhrases(
+        replyWords.map((w, i) => ({ ...w, heard: i < replyWords.length - 1 }))
+      );
       recordFailedTry(missed);
       setCheckResult("fourth-fail");
       setStep("check");
@@ -157,7 +222,9 @@ export default function ScenePage() {
     }
 
     if (outcome === "missed") {
-      const missed = getMissedWordsAsPhrases(turn.heardSample);
+      const missed = getMissedWordsAsPhrases(
+        replyWords.map((w, i) => ({ ...w, heard: i < replyWords.length - 1 }))
+      );
       const nextFails = failedTries + 1;
       recordFailedTry(missed);
       setCheckResult(nextFails >= 4 ? "fourth-fail" : "missed");
@@ -166,7 +233,7 @@ export default function ScenePage() {
     }
 
     // All words heard
-    recordReply(selectedPhrase ?? turn.suggestions[0]);
+    recordReply(reply);
     setCheckResult("all-heard");
     setStep("check");
   };
@@ -177,7 +244,9 @@ export default function ScenePage() {
       router.push("/ticket");
       return;
     }
-    setTurnIndex((i) => i + 1);
+    const past = [...history, { character: turn.prompt.script ?? turn.prompt.malayalam, learner: reply.script ?? reply.malayalam }];
+    setHistory(past);
+    loadTurn(past);
     setExpandedPhraseId(null);
     setSelectedPhrase(null);
     setEnglishInput("");
@@ -185,7 +254,7 @@ export default function ScenePage() {
     setStep("question");
   };
 
-  const missedWords = turn.heardSample.filter((w) => !w.heard);
+  const missedWords = heardWords.filter((w) => !w.heard);
 
   return (
     <div className="min-h-dvh max-w-5xl mx-auto px-5 sm:px-8 lg:px-10 py-6 sm:py-8 flex flex-col justify-between gap-8 sm:gap-10">
@@ -226,13 +295,13 @@ export default function ScenePage() {
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <AudioButton
                     variant="replay"
-                    text={turn.prompt.malayalam}
+                    text={turn.prompt.script ?? turn.prompt.malayalam}
                     loading={mockFlags.audioLoading}
                     failed={mockFlags.errorState === "audio-failed"}
                   />
                   <AudioButton
                     variant="slow"
-                    text={turn.prompt.malayalam}
+                    text={turn.prompt.script ?? turn.prompt.malayalam}
                     loading={mockFlags.audioLoading}
                     failed={mockFlags.errorState === "audio-failed"}
                   />
@@ -456,7 +525,7 @@ export default function ScenePage() {
               </h1>
 
               <div className="rounded-2xl bg-white shadow-[0_2px_12px_rgba(26,25,24,0.06)] p-6 flex flex-wrap gap-2">
-                {turn.heardSample.map((w, i) => (
+                {heardWords.map((w, i) => (
                   <span
                     key={`${w.word}-${i}`}
                     className="px-4 py-1.5 rounded-full bg-forest-green/12 text-forest-green font-display text-title-lg"
@@ -488,7 +557,7 @@ export default function ScenePage() {
 
             <div className="rounded-2xl bg-white shadow-[0_2px_12px_rgba(26,25,24,0.06)] p-6 flex flex-col gap-5">
               <div className="flex flex-wrap gap-2.5">
-                {turn.heardSample.map((w, i) => (
+                {heardWords.map((w, i) => (
                   <span
                     key={`${w.word}-${i}`}
                     className={`px-4 py-1.5 rounded-full font-display text-title-lg ${
