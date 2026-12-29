@@ -33,6 +33,16 @@ const Output = z.object({
   done: z.boolean().default(false),
 });
 
+// If the model returns a word in Malayalam script, use the matching English-letter word.
+function romanChunks(roman: string, chunks: { word: string; meaning: string }[]) {
+  const words = roman.replace(/[?.!,]/g, "").trim().split(/\s+/);
+  return chunks.map((c, i) =>
+    /[\u0D00-\u0D7F]/.test(c.word) && words.length === chunks.length
+      ? { ...c, word: words[i] }
+      : c
+  );
+}
+
 function systemPrompt(scene: z.infer<typeof Input>["scene"], turn: number) {
   return `You are writing one turn of a spoken Malayalam practice scene set in Kerala.
 
@@ -47,15 +57,21 @@ HOW THE SCENE RUNS
 - Line 2 onward: first answer exactly what the learner just said, then bring in the twist if it has not happened yet.
 - Never ask for something the learner already told you. Never change the topic.
 - Keep facts such as prices, places and stop names consistent across lines.
-- This is line ${turn} of at most ${MAX_TURNS}. Set "done" to true once the goal is met, or on line ${MAX_TURNS}.
+
+WHEN TO END
+- This is line ${turn}. ${MAX_TURNS} is only an upper limit, never a target. Do not stretch the conversation to reach it.
+- Once the twist has happened and the goal is met or settled, or the learner accepts ("sheri", "okay", thanks), reply with only a very short closing such as "ശരി" and set "done" to true.
+- A closing has no new question, information, advice or small talk.
+- Line ${MAX_TURNS} must always close with "done" true.
 
 LANGUAGE
-- Casual, grammatical, everyday Kerala Malayalam. One short sentence, under 12 words.
+- Casual, grammatical, everyday Kerala Malayalam. As short as a real person would say it, often 1 to 5 words, never more than 12. No extra comments.
 - "script" is Malayalam script, "roman" is the same words in English letters, "meaning" is accurate plain English.
 
 SUGGESTIONS
 - Give 3 replies the LEARNER could say (under 8 words each).
 - Each must directly answer your line and move towards the learner's goal.
+- If your line is a closing, suggest only short goodbyes or thanks.
 - "chunks" splits the suggestion's "roman" word by word with each meaning.
 
 Before replying, check that your line makes sense for this person, place and goal.
@@ -113,7 +129,7 @@ export async function POST(req: Request) {
           malayalam: s.roman,
           script: s.script,
           meaning: s.meaning,
-          chunks: s.chunks,
+          chunks: romanChunks(s.roman, s.chunks),
         })),
         done: out.done || turn >= MAX_TURNS,
       });

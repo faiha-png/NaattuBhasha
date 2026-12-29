@@ -6,6 +6,16 @@ const Chunks = z.object({
   chunks: z.array(z.object({ word: z.string(), meaning: z.string() })),
 });
 
+// If the model returns a word in Malayalam script, use the matching English-letter word.
+function romanChunks(roman: string, chunks: { word: string; meaning: string }[]) {
+  const words = roman.replace(/[?.!,]/g, "").trim().split(/\s+/);
+  return chunks.map((c, i) =>
+    /[\u0D00-\u0D7F]/.test(c.word) && words.length === chunks.length
+      ? { ...c, word: words[i] }
+      : c
+  );
+}
+
 // Word-by-word meanings. An empty list still lets the translation show.
 async function getChunks(phrase: string) {
   try {
@@ -24,7 +34,7 @@ async function getChunks(phrase: string) {
         json_schema: { name: "chunks", schema: z.toJSONSchema(Chunks), strict: true },
       },
     });
-    return Chunks.parse(JSON.parse(res.choices[0]?.message?.content ?? "")).chunks;
+    return romanChunks(phrase, Chunks.parse(JSON.parse(res.choices[0]?.message?.content ?? "")).chunks);
   } catch (err) {
     console.error("Chunks failed", err);
     return [];

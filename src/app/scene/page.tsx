@@ -15,6 +15,7 @@ import {
   getMissedWordsAsPhrases,
 } from "@/lib/mock-data";
 import type { ConversationTurn, Phrase } from "@/lib/types";
+import { heardFlags } from "@/lib/heard";
 
 type SceneStep = "question" | "reply-help" | "recall" | "check";
 type CheckResult = "all-heard" | "missed" | "fourth-fail";
@@ -37,6 +38,7 @@ export default function ScenePage() {
   const [history, setHistory] = useState<{ character: string; learner: string }[]>([]);
   const [turnError, setTurnError] = useState(false);
   const [errorReason, setErrorReason] = useState("");
+  const [waiting, setWaiting] = useState(false);
   const requested = useRef(false);
   const [step, setStep] = useState<SceneStep>("question");
   const [expandedPhraseId, setExpandedPhraseId] = useState<string | null>(null);
@@ -51,6 +53,11 @@ export default function ScenePage() {
   // Recall recording state
   const [isRecording, setIsRecording] = useState(false);
   const [silentHint, setSilentHint] = useState(false);
+  const [checking, setChecking] = useState(false);
+  const [sttError, setSttError] = useState(false);
+  const [heardWords, setHeardWords] = useState<ConversationTurn["heardSample"]>([]);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const stopTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Check result state
   const [checkResult, setCheckResult] = useState<CheckResult>("all-heard");
@@ -77,10 +84,12 @@ export default function ScenePage() {
           throw new Error(`${res.status}: ${body?.reason ?? "request failed"}`);
         }
         const next: ConversationTurn = { ...(await res.json()), heardSample: [] };
-        setTurns((t) => [...t, next]);
+        setTurns((t) => [...t.slice(0, past.length), next]);
+        return true;
       } catch (err) {
         setErrorReason(err instanceof Error ? err.message : "");
         setTurnError(true);
+        return false;
       }
     },
     [scene]
@@ -93,6 +102,14 @@ export default function ScenePage() {
   }, [hydrated, scene, loadTurn]);
 
   const turn = turns[history.length];
+
+  useEffect(() => {
+    return () => {
+      const recorder = recorderRef.current;
+      recorderRef.current = null;
+      if (recorder?.state === "recording") recorder.stop();
+    };
+  }, [step]);
 
   if (!scene || !turn) {
     if (scene && turnError) {
@@ -120,17 +137,12 @@ export default function ScenePage() {
 
   const isLastTurn = !!turn.done;
   const reply = selectedPhrase ?? turn.suggestions[0];
-  // Speech check is still a mock until Saaras is added.
   const replyWords = reply.malayalam.split(/\s+/).map((word) => ({
     word,
     meaning:
       reply.chunks.find((c) => c.word.toLowerCase() === word.toLowerCase())?.meaning ?? reply.meaning,
     heard: true,
   }));
-  const heardWords =
-    checkResult === "all-heard"
-      ? replyWords
-      : replyWords.map((w, i) => ({ ...w, heard: i < replyWords.length - 1 }));
   const doodle = getCharacterDoodle(scene.person);
 
   const progressDash: 1 | 2 | 3 | 4 =
@@ -190,63 +202,102 @@ export default function ScenePage() {
     }
   };
 
-  const handleTapMic = () => {
+  const checkRecording = async (blob: Blob) => {
+    setChecking(true);
+    setSttError(false);
+    try {
+      // Compare in Malayalam script when it lines up with the words on screen.
+      const scriptWords = reply.script?.trim().split(/\s+/) ?? [];
+      const useScript = scriptWords.length === replyWords.length;
+      const type = blob.type.split(";")[0] || "audio/webm";
+      const form = new FormData();
+      form.append("audio", new File([blob], `reply.${type.split("/")[1]}`, { type }));
+      form.append("mode", useScript ? "transcribe" : "translit");
+
+      const res = await fetch("/api/stt", {
+        method: "POST",
+        body: form,
+        signal: AbortSignal.timeout(30000),
+      });
+      if (!res.ok) throw new Error("STT request failed");
+      const { transcript } = await res.json();
+
+      // Silent recordings don't count as a try
+      if (!transcript?.trim()) {
+        setSilentHint(true);
+        return;
+      }
+
+      const flags = heardFlags(
+        useScript ? scriptWords : replyWords.map((w) => w.word),
+        transcript
+      );
+      const results = replyWords.map((w, i) => ({ ...w, heard: flags[i] }));
+      setHeardWords(results);
+
+      if (flags.every(Boolean)) {
+        recordReply(reply);
+        setCheckResult("all-heard");
+      } else {
+        recordFailedTry(getMissedWordsAsPhrases(results));
+        setCheckResult(failedTries + 1 >= 4 ? "fourth-fail" : "missed");
+      }
+      setStep("check");
+    } catch {
+      setSttError(true);
+    } finally {
+      setChecking(false);
+    }
+  };
+
+  const handleTapMic = async () => {
     setSilentHint(false);
-    if (mockFlags.micState === "silent") {
-      setSilentHint(true);
+    setSttError(false);
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+      setMockFlags((f) => ({ ...f, micState: "unsupported" }));
       return;
     }
-    setIsRecording(true);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const recorder = new MediaRecorder(stream);
+      const parts: Blob[] = [];
+      recorder.ondataavailable = (e) => parts.push(e.data);
+      recorder.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        if (stopTimer.current) clearTimeout(stopTimer.current);
+        setIsRecording(false);
+        // A cancelled recording has had its ref cleared.
+        if (recorderRef.current !== recorder) return;
+        recorderRef.current = null;
+        checkRecording(new Blob(parts, { type: recorder.mimeType }));
+      };
+      recorderRef.current = recorder;
+      recorder.start();
+      setIsRecording(true);
+      // The API accepts up to 30 seconds.
+      stopTimer.current = setTimeout(() => recorder.state === "recording" && recorder.stop(), 25000);
+    } catch {
+      setMockFlags((f) => ({ ...f, micState: "denied" }));
+    }
   };
 
   const handleFinishRecording = () => {
-    setIsRecording(false);
-    setSilentHint(false);
-
-    const outcome = mockFlags.recallOutcome;
-
-    // Silent recordings don't count as a try
-    if (outcome === "silent") {
-      setSilentHint(true);
-      return;
-    }
-
-    if (outcome === "fourth-fail") {
-      const missed = getMissedWordsAsPhrases(
-        replyWords.map((w, i) => ({ ...w, heard: i < replyWords.length - 1 }))
-      );
-      recordFailedTry(missed);
-      setCheckResult("fourth-fail");
-      setStep("check");
-      return;
-    }
-
-    if (outcome === "missed") {
-      const missed = getMissedWordsAsPhrases(
-        replyWords.map((w, i) => ({ ...w, heard: i < replyWords.length - 1 }))
-      );
-      const nextFails = failedTries + 1;
-      recordFailedTry(missed);
-      setCheckResult(nextFails >= 4 ? "fourth-fail" : "missed");
-      setStep("check");
-      return;
-    }
-
-    // All words heard
-    recordReply(reply);
-    setCheckResult("all-heard");
-    setStep("check");
+    recorderRef.current?.stop();
   };
 
-  const handleContinueAfterSuccess = () => {
+  const handleContinueAfterSuccess = async () => {
     if (isLastTurn) {
       finishScene();
       router.push("/ticket");
       return;
     }
     const past = [...history, { character: turn.prompt.script ?? turn.prompt.malayalam, learner: reply.script ?? reply.malayalam }];
+    // Stay on this screen until the next line is ready.
+    setWaiting(true);
+    const ok = await loadTurn(past);
+    setWaiting(false);
+    if (!ok) return;
     setHistory(past);
-    loadTurn(past);
     setExpandedPhraseId(null);
     setSelectedPhrase(null);
     setEnglishInput("");
@@ -442,6 +493,8 @@ export default function ScenePage() {
                   setMockFlags((f) => ({ ...f, micState: "ready" }))
                 }
               />
+            ) : checking ? (
+              <p className="font-body text-body-lg text-muted-ink">Listening back…</p>
             ) : isRecording ? (
               <div className="flex flex-col items-center gap-6">
                 <div className="w-48 h-48 sm:w-52 sm:h-52 rounded-full border-2 border-ink bg-warm-yellow shadow-[0_6px_24px_rgba(26,25,24,0.1)] flex flex-col items-center justify-center gap-3">
@@ -485,6 +538,12 @@ export default function ScenePage() {
                     Tap and speak
                   </span>
                 </button>
+
+                {sttError && (
+                  <p className="text-body-sm text-ink">
+                    Couldn’t check that. Tap the mic to try again.
+                  </p>
+                )}
 
                 {silentHint && (
                   <MicPrompt
@@ -539,11 +598,21 @@ export default function ScenePage() {
                 <button
                   type="button"
                   onClick={handleContinueAfterSuccess}
+                  disabled={waiting}
                   className="inline-flex items-center justify-center sm:min-w-[220px] w-full sm:w-auto px-8 py-3.5 rounded-full border-2 border-ink bg-white text-ink font-body font-semibold text-body-lg hover:bg-warm-yellow transition-colors duration-120 cursor-pointer"
                 >
-                  {isLastTurn ? "Get my ticket" : "Keep talking"}
+                  {isLastTurn
+                    ? "Get my ticket"
+                    : waiting
+                      ? `${scene.characterName} is thinking…`
+                      : "Keep talking"}
                 </button>
               </div>
+              {turnError && (
+                <p className="text-right text-body-sm text-ink">
+                  Chettan got distracted. Tap Keep talking again. {errorReason}
+                </p>
+              )}
             </div>
           </main>
         )}
