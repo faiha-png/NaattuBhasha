@@ -6,7 +6,6 @@
     "goals": [
       "agree on a fare",
       "get to the bus stand",
-      "ask to use the meter",
       "ask to make one short stop on the way"
     ],
     "roles": [
@@ -41,7 +40,7 @@
       "newcomer who just moved"
     ],
     "curveballs": [
-      "only an odd colour is left",
+      "only an old umbrella is left",
       "the price has just gone up",
       "has no change",
       "says UPI is not working",
